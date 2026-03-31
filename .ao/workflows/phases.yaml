@@ -1,0 +1,218 @@
+phases:
+  parse-rfp:
+    mode: agent
+    agent: rfp-parser
+    directive: |
+      Read the RFP document at input/rfp-document.md. Extract every requirement, section, and
+      submission rule. Write your structured output to data/parsed-requirements.json.
+
+      The JSON must follow this schema:
+      {
+        "rfp_metadata": {
+          "title": "...",
+          "issuing_agency": "...",
+          "deadline": "YYYY-MM-DD",
+          "format_requirements": "...",
+          "page_limit": null,
+          "evaluation_criteria_summary": "...",
+          "contact_info": "..."
+        },
+        "requirements": [
+          {
+            "id": "REQ-001",
+            "section": "3.1",
+            "section_title": "Technical Approach",
+            "text": "The vendor shall...",
+            "type": "mandatory",
+            "response_format": "narrative",
+            "evaluation_weight": "high",
+            "notes": ""
+          }
+        ],
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Technical Approach",
+            "requirement_ids": ["REQ-001", "REQ-002"]
+          }
+        ]
+      }
+
+      Create data/ directory if it doesn't exist. If the RFP document doesn't exist at
+      input/rfp-document.md, check for any .md, .txt, or .pdf files in the input/ directory.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  match-capabilities:
+    mode: agent
+    agent: capability-matcher
+    directive: |
+      Read data/parsed-requirements.json (output from parse-rfp phase).
+      Read knowledge-base/capabilities.yaml, knowledge-base/certifications.yaml, and all files
+      in knowledge-base/past-proposals/.
+
+      Use sequential-thinking to systematically work through each requirement and identify the
+      best matching company capabilities, certifications, and past proposal excerpts.
+
+      Write your complete analysis to data/capability-mapping.json:
+      {
+        "analysis_summary": {
+          "total_requirements": 24,
+          "fully_covered": 18,
+          "partially_covered": 4,
+          "gaps": 2,
+          "coverage_score": 75
+        },
+        "mappings": [
+          {
+            "requirement_id": "REQ-001",
+            "coverage_level": "fully-covered",
+            "matched_capabilities": ["cloud-infrastructure", "data-engineering"],
+            "relevant_proposals": ["cloud-migration-2025"],
+            "reusable_excerpts": ["..."],
+            "differentiators": ["AWS SAP certified", "migrated 50+ workloads"],
+            "gap_notes": ""
+          }
+        ]
+      }
+
+      Then emit your verdict as the final JSON on the last line:
+      {"verdict": "fully-covered|partial-gaps|cannot-respond", "reasoning": "...", "coverage_score": 85, "gap_count": 3, "total_requirements": 24}
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning, coverage_score, gap_count, total_requirements]
+
+  draft-responses:
+    mode: agent
+    agent: response-drafter
+    directive: |
+      Read data/parsed-requirements.json and data/capability-mapping.json.
+      Read all files in knowledge-base/past-proposals/ and knowledge-base/response-templates/.
+
+      Draft responses for each RFP section. Create one JSON file per section in
+      data/draft-sections/ (e.g., data/draft-sections/section-3-1.json).
+
+      Each section file must follow this schema:
+      {
+        "section_id": "3.1",
+        "title": "Technical Approach",
+        "body_markdown": "## Technical Approach\n\nAcme Solutions brings...",
+        "requirements_addressed": ["REQ-001", "REQ-002"],
+        "word_count": 847,
+        "evidence_citations": [
+          {"type": "certification", "ref": "AWS-SAP", "description": "AWS Solutions Architect Professional"},
+          {"type": "past_project", "ref": "cloud-migration-2025", "description": "Migrated 12 workloads for FinanceCorp"}
+        ]
+      }
+
+      Also write data/executive-summary-draft.md as a compelling 400-500 word executive summary
+      that highlights the company's unique strengths and why they are the best choice for this RFP.
+
+      If data/compliance-report.json exists (rework iteration), read it and address every
+      revision_note before finalizing your drafts.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  review-compliance:
+    mode: agent
+    agent: compliance-reviewer
+    directive: |
+      Read data/parsed-requirements.json, all files in data/draft-sections/, and
+      data/capability-mapping.json.
+
+      Perform a thorough compliance review:
+      1. Verify every mandatory requirement has a clear, direct response somewhere in the draft sections
+      2. Check each section's response format matches what was requested in the RFP
+      3. Confirm word/page limits are respected
+      4. Flag any generic boilerplate that wasn't customized (look for placeholder patterns like
+         [INSERT], [TODO], "Company Name", "our client", or overly generic claims with no specifics)
+      5. Identify internal contradictions across sections
+      6. Verify all cited certifications appear in knowledge-base/certifications.yaml
+
+      Write your findings to data/compliance-report.json:
+      {
+        "reviewed_at": "2026-03-31T10:00:00Z",
+        "verdict": "compliant|needs-revision|non-compliant",
+        "reasoning": "...",
+        "issues_count": 5,
+        "critical_issues": 0,
+        "section_results": [
+          {
+            "section_id": "3.1",
+            "status": "pass|fail",
+            "issues": []
+          }
+        ],
+        "revision_notes": [
+          "Section 3.2: Response format should be a table, not narrative prose",
+          "Section 4.1: REQ-017 (mandatory) has no direct response"
+        ]
+      }
+
+      Emit your verdict as the final JSON on the last line:
+      {"verdict": "compliant|needs-revision|non-compliant", "reasoning": "...", "issues_count": 5, "critical_issues": 0, "revision_notes": ["..."]}
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning, issues_count, critical_issues, revision_notes]
+
+  assemble-document:
+    mode: agent
+    agent: document-assembler
+    directive: |
+      Read config/document-template.yaml, data/compliance-report.json (verify verdict is
+      "compliant"), data/executive-summary-draft.md, all data/draft-sections/*.json,
+      data/parsed-requirements.json, and data/capability-mapping.json.
+
+      Assemble the final document at output/rfp-response.md following the template structure:
+      1. Cover letter (customize knowledge-base/response-templates/cover-letter.md with RFP details)
+      2. Executive summary (from data/executive-summary-draft.md)
+      3. Table of contents (auto-generate from sections)
+      4. Detailed responses (all draft sections in RFP order)
+      5. Compliance matrix table (REQ-xxx | Section | Status for every requirement)
+      6. Pricing framework (from knowledge-base/response-templates/pricing-framework.md)
+      7. Appendices: team bios, case studies list, certifications table
+
+      Then write output/rfp-response-meta.json:
+      {
+        "generated_at": "2026-03-31T12:00:00Z",
+        "rfp_title": "...",
+        "total_word_count": 12450,
+        "section_count": 8,
+        "requirements_addressed_count": 24,
+        "total_requirements": 24,
+        "coverage_percentage": 100,
+        "submission_deadline": "2026-04-15",
+        "output_file": "output/rfp-response.md",
+        "submission_checklist": [
+          "Review cover letter signatory name and title",
+          "Confirm pricing figures with finance team",
+          "Convert to PDF per RFP format requirements",
+          "Submit via [RFP portal URL] before deadline"
+        ]
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  validate-output:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/validate-output.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: false
+      writes_files: true
+      requires_commit: false

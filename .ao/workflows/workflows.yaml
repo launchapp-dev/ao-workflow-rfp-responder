@@ -1,0 +1,30 @@
+default_workflow_ref: respond-to-rfp
+
+workflows:
+  - id: respond-to-rfp
+    name: "RFP Response Pipeline"
+    description: "Full end-to-end RFP response: parse requirements, match capabilities, draft sections, review compliance, assemble final document"
+    phases:
+      - parse-rfp
+      - match-capabilities:
+          on_verdict:
+            cannot-respond:
+              target: parse-rfp
+          max_rework_attempts: 0
+      - draft-responses
+      - review-compliance:
+          on_verdict:
+            needs-revision:
+              target: draft-responses
+            non-compliant:
+              target: parse-rfp
+          max_rework_attempts: 2
+      - assemble-document
+      - validate-output
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: false
+        cleanup_worktree: true

@@ -1,0 +1,62 @@
+document_structure:
+  - id: cover-letter
+    title: "Cover Letter"
+    source: template
+    template: knowledge-base/response-templates/cover-letter.md
+    required: true
+
+  - id: executive-summary
+    title: "Executive Summary"
+    source: generated
+    max_words: 500
+    required: true
+
+  - id: toc
+    title: "Table of Contents"
+    source: auto-generated
+    required: true
+
+  - id: responses
+    title: "Detailed Responses"
+    source: drafted
+    ordering: rfp-section-order   # Maintain RFP section numbering
+    required: true
+
+  - id: compliance-matrix
+    title: "Compliance Matrix"
+    source: auto-generated
+    format: table
+    columns: [requirement_id, section, requirement_summary, response_location, status]
+    required: true
+
+  - id: pricing
+    title: "Pricing Framework"
+    source: template
+    template: knowledge-base/response-templates/pricing-framework.md
+    required: true
+
+  - id: appendices
+    title: "Appendices"
+    required: true
+    subsections:
+      - id: team-qualifications
+        title: "Appendix A: Key Personnel"
+        source: template
+        template: knowledge-base/response-templates/team-bios.md
+
+      - id: case-studies
+        title: "Appendix B: Relevant Case Studies"
+        source: knowledge-base
+        path: knowledge-base/past-proposals/
+
+      - id: certifications
+        title: "Appendix C: Certifications & Compliance"
+        source: knowledge-base
+        path: knowledge-base/certifications.yaml
+        format: table
+
+formatting:
+  heading_prefix: "##"          # Markdown heading level for top-level sections
+  section_separator: "\n---\n"
+  compliance_matrix_format: markdown-table
+  include_page_numbers: false   # Not applicable in markdown output

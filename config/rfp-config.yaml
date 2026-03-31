@@ -1,0 +1,28 @@
+company:
+  name: "Acme Solutions Inc."
+  tagline: "Enterprise technology solutions that scale"
+  founded: 2015
+  employees: 250
+  headquarters: "San Francisco, CA"
+  website: "https://acme-solutions.example.com"
+  cage_code: "7XB45"  # Required for government RFPs
+
+defaults:
+  response_tone: professional      # professional | formal | consultative
+  max_section_words: 2000          # Default per-section word limit
+  include_pricing: true
+  include_appendices: true
+  executive_summary_max_words: 500
+  evidence_style: specific         # specific (cite metrics) | narrative (story form)
+
+submission:
+  format: markdown                 # markdown | pdf | docx
+  naming_convention: "RFP-Response-{company}-{date}"
+  include_cover_letter: true
+
+# Past proposal win rates by capability area (used for confidence scoring)
+win_rates:
+  cloud-infrastructure: 0.72
+  data-engineering: 0.65
+  cybersecurity: 0.58
+  managed-services: 0.80

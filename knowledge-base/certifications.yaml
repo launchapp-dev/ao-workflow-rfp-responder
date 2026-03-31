@@ -1,0 +1,77 @@
+certifications:
+  # Cloud
+  - id: AWS-SAP
+    name: "AWS Certified Solutions Architect – Professional"
+    issuer: "Amazon Web Services"
+    holders: 8
+    valid_through: "2027-06-30"
+
+  - id: AWS-DevOps
+    name: "AWS Certified DevOps Engineer – Professional"
+    issuer: "Amazon Web Services"
+    holders: 5
+    valid_through: "2027-03-31"
+
+  - id: Azure-Expert
+    name: "Microsoft Certified: Azure Solutions Architect Expert"
+    issuer: "Microsoft"
+    holders: 4
+    valid_through: "2026-12-31"
+
+  - id: GCP-PCA
+    name: "Google Professional Cloud Architect"
+    issuer: "Google Cloud"
+    holders: 3
+    valid_through: "2027-01-31"
+
+  - id: Terraform-Associate
+    name: "HashiCorp Certified: Terraform Associate"
+    issuer: "HashiCorp"
+    holders: 12
+    valid_through: "2027-09-30"
+
+  # Data
+  - id: Databricks-Associate
+    name: "Databricks Certified Data Engineer Associate"
+    issuer: "Databricks"
+    holders: 6
+    valid_through: "2027-02-28"
+
+  - id: Snowflake-SnowPro
+    name: "SnowPro Core Certification"
+    issuer: "Snowflake"
+    holders: 4
+    valid_through: "2027-04-30"
+
+  # Security
+  - id: CISSP
+    name: "Certified Information Systems Security Professional"
+    issuer: "ISC²"
+    holders: 3
+    valid_through: "2027-08-31"
+
+  - id: CISM
+    name: "Certified Information Security Manager"
+    issuer: "ISACA"
+    holders: 2
+    valid_through: "2027-05-31"
+
+  - id: SOC2-Type2
+    name: "SOC 2 Type II (Service Organization Control)"
+    issuer: "AICPA"
+    scope: "Company-wide operations"
+    valid_through: "2026-09-30"
+    audit_firm: "Deloitte & Touche LLP"
+
+  - id: CEH
+    name: "Certified Ethical Hacker"
+    issuer: "EC-Council"
+    holders: 4
+    valid_through: "2027-01-31"
+
+  # IT Service Management
+  - id: ITIL-v4
+    name: "ITIL 4 Foundation"
+    issuer: "Axelos"
+    holders: 15
+    valid_through: "Lifetime"

@@ -1,0 +1,112 @@
+capabilities:
+  - id: cloud-infrastructure
+    name: "Cloud Infrastructure & Migration"
+    description: |
+      Full-stack cloud architecture, migration planning, and managed services across AWS, Azure,
+      and GCP. Acme has migrated 60+ enterprise workloads with zero production incidents.
+      Specialties include lift-and-shift, re-platforming, cloud-native refactoring, and
+      multi-cloud governance.
+    keywords:
+      - cloud migration
+      - AWS
+      - Azure
+      - GCP
+      - infrastructure as code
+      - Terraform
+      - Kubernetes
+      - DevOps
+      - site reliability
+      - disaster recovery
+    key_metrics:
+      - "60+ enterprise cloud migrations completed"
+      - "99.99% uptime SLA delivered across managed workloads"
+      - "Average 35% cost reduction post-migration"
+    past_wins:
+      - cloud-migration-2025
+    certifications:
+      - AWS-SAP
+      - AWS-DevOps
+      - Azure-Expert
+      - GCP-PCA
+      - Terraform-Associate
+
+  - id: data-engineering
+    name: "Data Engineering & Analytics"
+    description: |
+      End-to-end data pipelines, data warehousing, real-time streaming analytics, BI dashboards,
+      and ML model deployment. Acme builds production data platforms on Snowflake, Databricks,
+      BigQuery, and custom Spark/Kafka stacks.
+    keywords:
+      - data engineering
+      - analytics
+      - data pipeline
+      - data warehouse
+      - Snowflake
+      - Databricks
+      - BigQuery
+      - machine learning
+      - MLOps
+      - real-time streaming
+      - Kafka
+      - business intelligence
+    key_metrics:
+      - "15 petabyte-scale data platforms deployed"
+      - "Sub-second query latency on analytical workloads"
+      - "4x average improvement in data freshness"
+    past_wins:
+      - data-platform-2025
+    certifications:
+      - Databricks-Associate
+      - Snowflake-SnowPro
+
+  - id: cybersecurity
+    name: "Cybersecurity & Compliance"
+    description: |
+      Security assessments, SOC 2 readiness and audit support, HIPAA compliance programs,
+      FedRAMP authorization support, penetration testing, threat modeling, and 24/7 SOC
+      operations. Acme holds SOC 2 Type II certification for its own operations.
+    keywords:
+      - cybersecurity
+      - compliance
+      - SOC 2
+      - HIPAA
+      - FedRAMP
+      - penetration testing
+      - vulnerability assessment
+      - threat modeling
+      - zero trust
+      - SIEM
+      - incident response
+    key_metrics:
+      - "40+ security assessments completed"
+      - "12 FedRAMP authorizations supported"
+      - "Zero data breaches across managed security customers"
+    past_wins: []
+    certifications:
+      - CISSP
+      - CISM
+      - SOC2-Type2
+      - CEH
+
+  - id: managed-services
+    name: "Managed IT Services"
+    description: |
+      24/7 infrastructure management, help desk support, patch management, backup and recovery,
+      and capacity planning. Acme provides white-glove managed services to 30+ enterprise clients
+      with guaranteed SLA response times.
+    keywords:
+      - managed services
+      - help desk
+      - IT support
+      - patch management
+      - monitoring
+      - incident management
+      - ITSM
+      - ITIL
+    key_metrics:
+      - "30+ active managed services clients"
+      - "< 15-minute mean time to response on P1 incidents"
+      - "99.9% SLA adherence rate"
+    past_wins: []
+    certifications:
+      - ITIL-v4
